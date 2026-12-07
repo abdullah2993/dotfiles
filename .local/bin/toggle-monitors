@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ULTRAWIDE="DP-2"
+SECONDARY="HDMI-0"
+
+# Determine current profile
+if xrandr --query | grep -q "^${ULTRAWIDE} connected primary"; then
+    echo "Switching to 24-inch only"
+
+    xrandr \
+        --output "$ULTRAWIDE" --off \
+        --output "$SECONDARY" \
+        --mode 2560x1440 \
+        --rate 59.95 \
+        --primary \
+        --pos 0x0
+else
+    echo "Switching to dual monitors"
+
+    xrandr \
+        --output "$ULTRAWIDE" \
+        --mode 3440x1440 \
+        --rate 180 \
+        --primary \
+        --pos 0x0 \
+        --output "$SECONDARY" \
+        --mode 2560x1440 \
+        --rate 59.95 \
+        --pos 3440x0
+fi
